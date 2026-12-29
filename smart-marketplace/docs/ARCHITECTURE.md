@@ -32,6 +32,12 @@ flowchart LR
 - BI : le warehouse est alimenté par ETL depuis MySQL, GA4 et les plateformes publicitaires ; Power BI lit uniquement le warehouse.
 - Secrets uniquement via variables d'environnement.
 
+## État réel de l'intégration BI
+- Le diagramme ETL → entrepôt → Power BI ci-dessus décrit la cible d'architecture. Aucun pipeline ETL, workspace Power BI, jeu de données, rapport ou secret de connexion n'est versionné dans ce dépôt.
+- La migration `V2026122902__product_sales_analytics_fact_view.sql` expose la vue MySQL `vw_product_sales_fact` comme source de faits pour le pipeline BI prévu. Elle conserve le prix unitaire au moment de l'achat (`unit_price_at_purchase`) et distingue les ventes réussies des commandes annulées ou remboursées.
+- Le pipeline vers l'entrepôt devra retraiter les commandes dont le statut de paiement évolue, ou effectuer un rafraîchissement complet : le statut peut changer après la date de création de la commande.
+- La vue prépare les données pour l'ETL existant s'il est déployé hors dépôt ; elle ne configure pas une connexion directe de Power BI à la base transactionnelle. Le workspace, les identifiants en lecture seule, le modèle et la planification de rafraîchissement restent à fournir/configurer dans l'environnement Power BI.
+
 ## Structure
 ```
 smart-marketplace/

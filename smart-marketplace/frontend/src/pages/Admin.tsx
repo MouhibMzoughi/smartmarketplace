@@ -1,6 +1,8 @@
-import { FormEvent, useEffect, useState } from 'react'
+import { FormEvent, lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
+
+const ProductSalesAnalytics = lazy(() => import('../components/admin/ProductSalesAnalytics'))
 
 type SalesPoint = {
   date: string
@@ -89,7 +91,7 @@ export default function Admin() {
   const [dashboard, setDashboard] = useState<Dashboard | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState<'sales' | 'products' | 'sellers' | 'users'>('sales')
+  const [activeTab, setActiveTab] = useState<'sales' | 'products' | 'sellers' | 'users' | 'analytics'>('sales')
   const [products, setProducts] = useState<AdminProduct[]>([])
   const [sellers, setSellers] = useState<AdminSeller[]>([])
   const [users, setUsers] = useState<AdminUser[]>([])
@@ -124,7 +126,7 @@ export default function Admin() {
     navigate('/login')
   }
 
-  async function selectTab(tab: 'sales' | 'products' | 'sellers' | 'users') {
+  async function selectTab(tab: 'sales' | 'products' | 'sellers' | 'users' | 'analytics') {
     setActiveTab(tab)
     setError('')
     try {
@@ -376,9 +378,16 @@ export default function Admin() {
                 <button type="button" onClick={() => void selectTab('users')} className={`border-b-2 px-4 py-4 text-sm font-bold ${activeTab === 'users' ? 'border-slate-950 text-slate-950' : 'border-transparent text-slate-500'}`}>
                   Utilisateurs
                 </button>
+                <button type="button" onClick={() => void selectTab('analytics')} className={`border-b-2 px-4 py-4 text-sm font-bold ${activeTab === 'analytics' ? 'border-slate-950 text-slate-950' : 'border-transparent text-slate-500'}`}>
+                  Product Sales Analytics
+                </button>
               </div>
 
-              {activeTab === 'sales' ? (
+              {activeTab === 'analytics' ? (
+                <Suspense fallback={<div role="status" className="p-8 text-center text-sm text-slate-500">Chargement des analyses…</div>}>
+                  <ProductSalesAnalytics />
+                </Suspense>
+              ) : activeTab === 'sales' ? (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead className="bg-slate-50 text-xs uppercase text-slate-500">
