@@ -1,0 +1,18 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Marketplace Backend: Run Spring Boot",
+			"type": "shell",
+			"command": "C:\\Users\\mzoug\\.maven\\apache-maven-3.9.9\\bin\\mvn.cmd",
+			"args": [
+				"-f",
+				"smart-marketplace\\backend\\pom.xml",
+				"spring-boot:run"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
