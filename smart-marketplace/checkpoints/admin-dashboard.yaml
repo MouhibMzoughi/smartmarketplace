@@ -1,0 +1,15 @@
+batch_id: admin-dashboard
+status: completed
+tasks:
+  - id: T_ADMIN_DASHBOARD
+    status: implemented
+    requirements:
+      - ADMIN role can view sales, orders, products and sellers
+  - id: T_ADMIN_PROTECTION
+    status: implemented
+    requirements:
+      - Admin dashboard endpoints are protected by ADMIN role
+  - id: T_ADMIN_LOGIN
+    status: implemented
+    requirements:
+      - Login redirects ADMIN users to the administration dashboard

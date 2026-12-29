@@ -1,0 +1,16 @@
+batch_id: seller-dashboard
+status: completed
+tasks:
+  - id: T_SELLER_OVERVIEW
+    status: implemented
+    requirements:
+      - Seller can view their own paid sales, commissions, product inventory and order items
+  - id: T_SELLER_CATALOG
+    status: implemented
+    requirements:
+      - Seller can add products and deactivate only their own products
+  - id: T_SELLER_ACCESS
+    status: implemented
+    requirements:
+      - Seller dashboard endpoints are restricted to SELLER role
+      - Seller sign-in and registration route to seller dashboard

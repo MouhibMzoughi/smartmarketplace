@@ -1,0 +1,17 @@
+phase: shopping-cart
+status: complete
+tasks:
+  - id: CART-ENTITIES
+    status: complete
+  - id: CART-ITEMS
+    status: complete
+  - id: CART-TOTALS
+    status: complete
+  - id: INVENTORY-VALIDATION
+    status: complete
+  - id: CART-API
+    status: complete
+  - id: CART-UI
+    status: complete
+  - id: CART-TESTS
+    status: complete

@@ -1,0 +1,31 @@
+phase: Admin User Management
+status: implemented
+required_endpoints:
+  - method: GET
+    path: /api/admin/users
+    status: implemented
+    result: COMPILE_AND_UNIT_VERIFIED
+  - method: POST
+    path: /api/admin/users
+    status: implemented
+    result: COMPILE_AND_UNIT_VERIFIED
+  - method: PATCH
+    path: /api/admin/users/{id}/role
+    status: implemented
+    result: COMPILE_AND_UNIT_VERIFIED
+  - method: PATCH
+    path: /api/admin/users/{id}/status
+    status: implemented
+    result: COMPILE_AND_UNIT_VERIFIED
+tests:
+  total: 14
+  passed: 14
+  failed: 0
+  skipped: 0
+builds:
+  backend: PASS
+  frontend: PASS
+remaining_tasks:
+  - Run the migration against the target MySQL instance.
+  - Set MAIN_ADMIN_EMAIL to the existing main administrator email.
+  - Probe live HTTP endpoints with a running MySQL-backed backend and JWT.

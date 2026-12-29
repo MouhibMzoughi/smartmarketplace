@@ -1,0 +1,34 @@
+phase: Shopping Cart
+status: implemented
+endpoint_probes:
+  - method: GET
+    path: /api/cart
+    status: pending
+    result: NOT_PROBED_BACKEND_STOPPED
+  - method: POST
+    path: /api/cart/items
+    status: pending
+    result: NOT_PROBED_BACKEND_STOPPED
+  - method: PUT
+    path: /api/cart/items/{productId}
+    status: pending
+    result: NOT_PROBED_BACKEND_STOPPED
+  - method: DELETE
+    path: /api/cart/items/{productId}
+    status: pending
+    result: NOT_PROBED_BACKEND_STOPPED
+  - method: DELETE
+    path: /api/cart
+    status: pending
+    result: NOT_PROBED_BACKEND_STOPPED
+tests:
+  total: 4
+  passed: 4
+  failed: 0
+  skipped: 0
+builds:
+  backend: PASS
+  frontend: PASS
+remaining_tasks:
+  - Start the backend and complete live HTTP probes.
+  - Proceed to Order Management only after runtime cart verification.

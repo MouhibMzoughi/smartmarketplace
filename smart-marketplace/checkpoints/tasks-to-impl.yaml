@@ -1,0 +1,19 @@
+batch_id: payment-phase-3
+status: completed
+tasks:
+  - id: T_PAYMENT_ORDER
+    status: implemented
+    requirements:
+      - Phase 3: order creation
+  - id: T_PAYMENT_WEBHOOK
+    status: implemented
+    requirements:
+      - Phase 3: order paid only after validated webhook
+  - id: T_PAYMENT_STOCK
+    status: implemented
+    requirements:
+      - Phase 3: inventory and cart consistency
+  - id: T_PAYMENT_UI
+    status: implemented
+    requirements:
+      - Checkout screen and payment confirmation

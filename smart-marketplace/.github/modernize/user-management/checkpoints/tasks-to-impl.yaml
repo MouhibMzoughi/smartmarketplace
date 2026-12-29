@@ -1,0 +1,9 @@
+batch: Admin User Management
+status: implemented
+tasks:
+  - id: backend-user-admin
+    status: done
+  - id: frontend-user-admin
+    status: done
+  - id: tests-validation
+    status: done
