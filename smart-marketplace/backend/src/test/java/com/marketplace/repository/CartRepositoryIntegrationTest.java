@@ -10,7 +10,10 @@ import java.math.BigDecimal;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=create-drop")
+@DataJpaTest(properties = {
+    "spring.jpa.hibernate.ddl-auto=create-drop",
+    "spring.flyway.enabled=false"
+})
 class CartRepositoryIntegrationTest {
     @Autowired UserRepository userRepository;
     @Autowired CartRepository cartRepository;
@@ -18,6 +21,7 @@ class CartRepositoryIntegrationTest {
     @Autowired SellerProfileRepository sellerProfileRepository;
     @Autowired CategoryRepository categoryRepository;
     @Autowired ProductRepository productRepository;
+    @Autowired UserAuditLogRepository userAuditLogRepository;
 
     @Test
     void cartAndItemsPersistForCustomer() {
@@ -66,5 +70,27 @@ class CartRepositoryIntegrationTest {
 
         assertTrue(cartRepository.findByUser(customer).isPresent());
         assertEquals(2, cartItemRepository.findByCartAndProduct(cart, product).orElseThrow().getQuantity());
+    }
+
+    @Test
+    void userAuditLogPersistsForExistingUser() {
+        User user = new User();
+        user.setEmail("audit@example.com");
+        user.setPasswordHash("hashed");
+        user.setFirstName("Audit");
+        user.setLastName("User");
+        user = userRepository.saveAndFlush(user);
+
+        UserAuditLog log = new UserAuditLog();
+        log.setActorEmail("admin@example.com");
+        log.setTargetUser(user);
+        log.setAction("CHANGE_STATUS");
+        log.setOldValue("true");
+        log.setNewValue("false");
+
+        UserAuditLog savedLog = userAuditLogRepository.saveAndFlush(log);
+
+        assertEquals("admin@example.com", userAuditLogRepository.findById(savedLog.getId()).orElseThrow().getActorEmail());
+        assertEquals(user.getId(), savedLog.getTargetUser().getId());
     }
 }

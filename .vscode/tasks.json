@@ -4,11 +4,10 @@
 		{
 			"label": "Marketplace Backend: Run Spring Boot",
 			"type": "shell",
-			"command": "C:\\Users\\mzoug\\.maven\\apache-maven-3.9.9\\bin\\mvn.cmd",
+			"command": "cmd.exe",
 			"args": [
-				"-f",
-				"smart-marketplace\\backend\\pom.xml",
-				"spring-boot:run"
+				"/c",
+				"set \"MAIN_ADMIN_EMAIL=admin@smartmarket.local\" && \"C:\\Users\\mzoug\\.maven\\apache-maven-3.9.9\\bin\\mvn.cmd\" -f \"smart-marketplace\\backend\\pom.xml\" spring-boot:run"
 			],
 			"isBackground": true,
 			"problemMatcher": [],
